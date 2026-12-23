@@ -2,9 +2,10 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f8fc;color:#232033;font:16px/1.45 system-ui,sans-serif}header{background:white;border-bottom:1px solid #e7e5ed}nav,main{width:min(1090px,92%);margin:auto}nav,.row,.end,.logo,.market{display:flex;align-items:center;gap:12px}nav{height:78px}.logo{font-size:27px;font-weight:800;letter-spacing:-1.5px;gap:6px;margin-right:auto}.logo svg{width:39px}button,input,textarea,select,.button{font:inherit;color:inherit;border-radius:11px;border:1px solid #dcdbe5;background:white;padding:11px 14px;min-width:0}button,.button{cursor:pointer;font-size:14px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover,.button:hover{background:#efecff}button:disabled{opacity:.6;cursor:wait}button svg,nav svg{width:20px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.logo svg{height:40px;color:#6744dc}.flat{background:transparent;border:0}.primary{background:#6642d7;color:white;border-color:transparent;padding:13px 22px}.primary:hover{background:#5430bf}.row{justify-content:space-between;flex-wrap:wrap}main{padding:36px 0 65px}h1,h2,p{margin:0}h1{font-size:clamp(32px,4vw,42px);letter-spacing:-1.8px;line-height:1.2}p,small{color:#69667b}p{margin-top:6px}h2{font-size:20px;letter-spacing:-.6px}section,dialog{background:white;padding:25px;border:1px solid #e5e3ed;border-radius:20px;box-shadow:0 3px 8px #30206605}.layout{display:grid;grid-template-columns:4fr 6fr;gap:20px;margin:26px 0 20px}.photo{display:flex;flex-direction:column}.zone{flex:1;min-height:355px;border:2px dashed #c7baf1;background:#f6f3ff;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;margin-top:19px;cursor:pointer;position:relative;overflow:hidden}.zone:hover{background:#eeeaff}.zone>svg{width:220px;max-width:85%}.zone strong{font-size:18px}.zone img{position:absolute;width:100%;height:100%;object-fit:contain}.zone img+.button{position:absolute;bottom:15px}.fields,.markets{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:18px}label{font-size:14px;font-weight:600;min-width:0}input,textarea,select{width:100%;display:block;margin-top:6px;font-weight:400;font-size:16px;padding:10px 12px}input::placeholder,textarea::placeholder{color:#898799}select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23665f77' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 13px center;padding-right:31px}textarea{resize:vertical;height:80px}.wide{grid-column:1/-1}.accent,a{color:#6241c4}.accent{padding:6px;background:#f3efff;border:0}.markets{grid-template-columns:repeat(4,1fr);gap:12px}.market{cursor:pointer;border:1px solid #e1dfe9;padding:14px 12px;border-radius:12px;gap:10px}.market:has(:checked){border-color:#8360ed;background:#f7f5ff}.market b{font:bold 21px Georgia;background:var(--bg);color:white;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;flex-shrink:0}.market input,input[type=checkbox]{width:18px;height:18px;margin:0 0 0 auto;accent-color:#6944d9;flex-shrink:0}.end{justify-content:flex-end;margin-top:20px;flex-wrap:wrap}dialog{width:min(500px,95%);max-height:90dvh;color:inherit}dialog::backdrop{background:#1b133968}dialog label,dialog p,dialog article{display:block;margin:15px 0}article{white-space:pre-wrap;overflow-wrap:anywhere}#note{color:#573aae;margin-top:14px;font-size:14px}#note:empty{display:none}.saved{width:100%;justify-content:start;text-align:left;margin-top:12px;overflow-wrap:anywhere}.saved img{width:48px;height:54px;object-fit:cover;border-radius:6px}.saved span{flex:1}small{font-size:13px;font-weight:400}#status{white-space:pre-wrap;overflow-wrap:anywhere}.count{background:#eee9ff;padding:2px 9px;border-radius:12px;color:#5f41bd}.hint{font-size:14px}.muted{color:#69667b;font-weight:400}button:focus-visible,.zone:focus-visible{outline:3px solid #aa92ff}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.markets{grid-template-columns:1fr 1fr}.zone{min-height:290px}.zone>svg{width:173px}nav{gap:5px;height:66px}section{padding:17px}main{padding-top:23px}.logo{font-size:23px}nav button{padding:9px}.market{padding:10px 7px;gap:6px;font-size:13px}.market b{width:27px;height:28px}.hide{display:none}.layout{margin:18px 0;gap:16px}.fields{gap:12px}.end{gap:7px}.primary{padding:12px 15px}}
-@media(max-width:480px){.logo{font-size:19px;letter-spacing:-1px}.logo svg{width:27px}nav button{padding:7px;font-size:13px;gap:4px}nav button svg{display:none}.market{gap:4px;padding:10px 5px}.market b{width:21px;font-size:16px}.market input{width:15px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.markets{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:355px){.markets{grid-template-columns:1fr}} dialog{width:min(630px,96%)}.line{border-top:1px solid #ebe8f3;padding:13px 0}.line a{font-weight:650}.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tools button{padding:9px 11px}.mini{width:56px;height:62px;object-fit:cover;border-radius:9px}.entry{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #eee}.entry button{flex:1;text-align:left;justify-content:start;overflow-wrap:anywhere}.entry span{display:block;flex:1}#status{position:sticky;bottom:0;background:white;color:#5430bf}summary{cursor:pointer;font-weight:650;margin:15px 0}.line small{display:block}.tools a{align-self:center}.zone{max-height:530px}.photo{min-width:0}#note{position:sticky;bottom:0;background:#f8f8fc}.warn{color:#a02c3d}details label{display:block}#batch{background:#eee8ff;color:#5637ac;border-color:#ded3ff}#closet{white-space:nowrap}@media(max-width:400px){nav button{padding:6px}.logo{white-space:nowrap}nav{gap:1px}.market{font-size:12px}} </style>
+@media(max-width:480px){.logo{font-size:19px;letter-spacing:-1px}.logo svg{width:27px}nav button{padding:7px;font-size:13px;gap:4px}nav button svg{display:none}.market{gap:4px;padding:10px 5px}.market b{width:21px;font-size:16px}.market input{width:15px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.markets{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:355px){.markets{grid-template-columns:1fr}} dialog{width:min(630px,96%)}.line{border-top:1px solid #ebe8f3;padding:13px 0}.line a{font-weight:650}.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tools button{padding:9px 11px}.mini{width:56px;height:62px;object-fit:cover;border-radius:9px}.entry{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #eee}.entry button{flex:1;text-align:left;justify-content:start;overflow-wrap:anywhere}.entry span{display:block;flex:1}#status{position:sticky;bottom:0;background:white;color:#5430bf}summary{cursor:pointer;font-weight:650;margin:15px 0}.line small{display:block}.tools a{align-self:center}.zone{max-height:530px}.photo{min-width:0}#note{position:sticky;bottom:0;background:#f8f8fc}.warn{color:#a02c3d}details label{display:block}#batch{background:#eee8ff;color:#5637ac;border-color:#ded3ff}#closet{white-space:nowrap}@media(max-width:400px){nav button{padding:6px}.logo{white-space:nowrap}nav{gap:1px}.market{font-size:12px}} .cloudGuide p{margin:8px 0 13px}.cloudGuide h3{font-size:18px;margin:0}.cloudGuide ol{padding-left:22px}.cloudGuide li{margin:7px 0}.cloudGuide .step{padding:18px 0 10px;border-bottom:1px solid #e6e3ef}.cloudGuide .primary{text-decoration:none}.cloudGuide small{display:block;margin-top:10px}.cloudGuide .warn{color:#9b2f41;font-weight:550}.cloudGuide .success{color:#17603b;background:#eefaf3;padding:12px;border-radius:10px}.cloudGuide .success button{margin-left:8px}#cloudInfo{background:#efeaff;padding:14px 18px;border-radius:15px;margin-top:20px}#cloudHelp{font-size:14px;color:#544975;margin:3px 0 0}#cloudOpen{color:#5234ad;border-color:#d7cbff}dialog{scroll-padding:16px} </style>
 <header><nav><div class=logo><svg viewBox="0 0 40 40"><path stroke-width="3" d="M15 11a5 5 0 1 1 7 4.5q-2 1-2 4L4 29q-3 4 2 4h28q5 0 2-4L24 22"/><path d="M32 4v10m-5-5h10"/></svg>Cash Closet</div><button class=flat id=closet><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 3v18M8 11v2m8-2v2"/></svg>Closet <span class=count id=count>0</span></button><button id=setup><svg viewBox="0 0 24 24"><path d="M9 15l6-6m-4-3 2-2a5 5 0 0 1 7 7l-3 3m-4 4-2 2a5 5 0 0 1-7-7l3-3"/></svg><span id=account>Settings</span></button></nav></header>
 <main><div class=row><div><h1>New listing</h1><p>Start with one photo or create a batch of drafts.</p></div><div class=row><button id=batch>Import photos</button><input type=file accept="image/jpeg,image/png,image/webp" multiple hidden style="display:none" id=files><button class=primary id=fresh>＋ New item</button></div></div>
+<aside class=row id=cloudInfo><div><strong id=cloudLabel></strong><p id=cloudHelp></p></div><button id=cloudOpen>Set up Cloudinary</button></aside>
 <form id=form><div class=layout><section class=photo><div class=row><h2>Item photo</h2><small id=qty>0 / 1</small></div>
 <input id=file type=file accept="image/*" style="display:none"><div class=zone id=zone role=button tabindex=0>
 <svg viewBox="0 0 240 180" fill="none" aria-hidden=true>
@@ -53,24 +54,105 @@ const defaults={cloud:'',preset:'',mode:'sandbox',location:'',shipping:'',paymen
 let cfg={...defaults},token='',current={},filter='All'
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('cash-settings')||'{}'))}catch{}
 const field=(k,label,placeholder='')=>'<label>'+label+'<input id="'+k+'" placeholder="'+placeholder+'"></label>'
+const cloudReady=()=>!!(cfg.cloud&&cfg.preset)
+function cloudBanner(){
+ const ready=cloudReady()
+ $('cloudLabel').textContent=ready?'Cloudinary settings saved':'Need public photo links?'
+ $('cloudHelp').textContent=ready?'Use Host photos in Closet to upload saved items.':'Get a free Cloudinary account and connect it here.'
+ $('cloudOpen').textContent=ready?'Check connection':'Set up Cloudinary'
+}
+function namesFromForm(){
+ const cloud=$('cloud').value.trim(),preset=$('preset').value.trim()
+ if(!cloud&&!preset)return {cloud,preset}
+ if(!/^[a-zA-Z0-9_-]+$/.test(cloud)||/^\d{12,}$/.test(cloud))throw Error('Paste just the cloud name from Dashboard, without a link, email or API key.')
+ if(!preset||/[:/@\s]/.test(preset)||/^\d{12,}$/.test(preset))throw Error('Paste the unsigned preset name from Upload Presets. Do not use a URL, key or password.')
+ return {cloud,preset}
+}
+async function sendPhoto(data,config){
+ const fd=new FormData()
+ fd.append('file',data);fd.append('upload_preset',config.preset)
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000)
+ let response,result
+ try{
+  response=await fetch('https://api.cloudinary.com/v1_1/'+encodeURIComponent(config.cloud)+'/image/upload',{method:'POST',body:fd,signal:controller.signal,credentials:'omit'})
+  result=await response.json()
+ }catch{throw Error('Could not reach Cloudinary. Check your connection and cloud name. Check Media Library before retrying.')}
+ finally{clearTimeout(timer)}
+ if(!response.ok||!result.secure_url){
+  const why=result.error?.message||''
+  if(/unsigned|signing|signature/i.test(why))throw Error('Edit the preset in Cloudinary, choose Unsigned, save and test again.')
+  if(/preset/i.test(why))throw Error('Preset not found. Check spelling, capitalization and that both names are from the same Cloudinary environment.')
+  if(/cloud name|unknown api|disabled/i.test(why)||response.status===401)throw Error('Check the cloud name under Product Environment and make sure your account is active.')
+  if(/format|extension/i.test(why))throw Error('Allow JPG and JPEG in the preset, save and test again.')
+  throw Error('Upload failed. Check the cloud name, unsigned preset and account limits. '+why.slice(0,150))
+ }
+ const u=new URL(result.secure_url)
+ if(u.protocol!=='https:'||u.hostname!=='res.cloudinary.com')throw Error('Upload returned an unexpected delivery address. Check your Cloudinary delivery settings.')
+ return u.href
+}
+function testPhoto(){
+ const c=document.createElement('canvas');c.width=360;c.height=180
+ const g=c.getContext('2d');g.fillStyle='#f3efff';g.fillRect(0,0,360,180)
+ g.fillStyle='#5131ad';g.textAlign='center';g.font='bold 30px sans-serif';g.fillText('Cash Closet',180,82)
+ g.font='18px sans-serif';g.fillText('Upload test · safe to delete',180,119)
+ return c.toDataURL('image/jpeg',.85)
+}
+$('cloudOpen').onclick=()=>settings()
+cloudBanner()
 function settings(){
- pop('Settings',`<p>Drafts, batch imports and manual posting work without accounts. Photos stay on this device until you share or upload them.</p>
- <h2>Cloudinary</h2><p>Optional public photo hosting for bulk spreadsheets and direct eBay posts. Use a restricted unsigned JPG preset.</p>
- ${field('cloud','Cloud name')}${field('preset','Unsigned preset')}
+ pop('Cloudinary setup',`<div class="cloudGuide">
+<p>Set up photo hosting once per browser. You can still make drafts and post manually without an account.</p>
+<div class=step><h3>1. Create a free account</h3>
+<p>Open Cloudinary in a new tab. Choose the free plan, sign up and verify your email if asked. Already registered? Open the console instead.</p>
+<div class=tools><a class="button primary" href="https://cloudinary.com/users/register_free" target="_blank" rel="noopener noreferrer">Create free Cloudinary account</a><a href="https://console.cloudinary.com/" target="_blank" rel="noopener noreferrer">Open console</a></div></div>
+<div class=step><h3>2. Copy your cloud name</h3>
+<p>On the Cloudinary <b>Dashboard</b>, look under <b>Product Environment</b>. Tap the copy icon beside <b>Cloud name</b>. Come back to this tab, hold down inside the box and tap <b>Paste</b>. On a computer use Ctrl+V or ⌘V.</p>
+<p class=warn>Use only the two names below. Never paste your password, API key, API secret or CLOUDINARY_URL.</p>
+<label>Cloud name<input id=cloud placeholder="Example only · d3example" autocapitalize=none autocomplete=off autocorrect=off spellcheck=false maxlength=128></label></div>
+<div class=step><h3>3. Make an unsigned upload preset</h3>
+<p>A preset tells Cloudinary which uploads to accept. In the same Cloudinary account, open <b>Settings</b> (gear), then <b>Upload Presets</b>. If needed, look under <b>Upload</b>.</p>
+<ol><li>Tap <b>Add Upload Preset</b>.</li><li>Set <b>Signing mode</b> to <b>Unsigned</b>. Keep the generated preset name or choose a unique one.</li><li>Under <b>Allowed formats</b>, allow <b>jpg</b> and <b>jpeg</b>. Keep public image delivery enabled.</li><li>Tap <b>Save</b>. Copy the exact <b>preset name</b> from the list. Return here and paste it below, keeping capital letters as shown.</li></ol>
+<label>Unsigned upload preset name<input id=preset placeholder="Paste the preset name here" autocapitalize=none autocomplete=off autocorrect=off spellcheck=false maxlength=255></label>
+<small>Anyone with both names can upload through this preset. Keep them private and use a dedicated preset for Cash Closet.</small></div>
+<div class=step><h3>4. Test and save</h3>
+<p>This uploads one small public test image to your Cloudinary Media Library. It contains no clothing photos. You can delete the test image there afterward.</p>
+<button id=testCloud class=primary>Test connection &amp; save</button>
+<p id=testResult role=status></p>
+<p>Once connected, open <b>Closet</b>, filter the items you want, then tap <b>Host photos</b>. Only confirm if you want those photos available by public link.</p></div></div>
  <details><summary>Direct eBay listing · United States</summary>
  <p>Requires a seller location, business policies and an <a href="https://developer.ebay.com/my/auth" target="_blank" rel=noopener>eBay user access token</a> with sell.inventory permission. Use a test seller for Sandbox. The token clears on reload.</p>
  <label>Environment<select id=mode><option value=sandbox>Sandbox • test only</option><option value=live>Live seller • real listings</option></select></label>
  <label>User access token<input id=token type=password autocomplete=off></label>
  ${field('location','Inventory location key')}${field('shipping','Fulfillment policy ID')}${field('payment','Payment policy ID')}${field('returns','Return policy ID')}</details>
  <small>Non-secret settings are saved in this browser. Switching environments clears your token and policies.</small>
- <div class=end><button id=forget>Clear settings</button><button id=apply class=primary>Save settings</button></div>`)
+ <div class=end><button id=forget>Clear settings</button><button id=apply>Save without testing</button></div>`)
  for(let k in defaults)$(k).value=cfg[k]
+ modal.scrollTop=0
+ const result=$('testResult')
+ for(let k of ['cloud','preset'])$(k).oninput=()=>{result.textContent='';statusEl.textContent=''}
+ $('testCloud').onclick=()=>run(async()=>{
+  statusEl.textContent='';result.textContent=''
+  try{
+   const names=namesFromForm()
+   if(!names.cloud)throw Error('Complete steps 2 and 3 first. Both names are required.')
+   result.textContent='Uploading a sample image…'
+   const address=await sendPhoto(testPhoto(),names)
+   const next={...cfg,...names}
+   try{localStorage.setItem('cash-settings',JSON.stringify(next))}catch{throw Error('Upload worked but browser storage is unavailable. Allow site storage to save these names.')}
+   cfg=next;cloudBanner()
+   const a=document.createElement('a');a.href=address;a.target='_blank';a.rel='noopener noreferrer';a.textContent='View test image'
+   result.className='success';result.textContent='✓ Connected and saved on this browser. ';result.append(a)
+   button(result,'Done',()=>{modal.close();msg('Cloudinary connected. Open Closet to host photos.')})
+  }catch(e){result.className='warn';result.textContent=e.message}
+  result.scrollIntoView({block:'nearest'})
+ })
+
  $('token').value=token
  $('mode').onchange=()=>{for(let k of ['token','location','shipping','payment','returns'])$(k).value=''}
- $('forget').onclick=()=>{cfg={...defaults};token='';localStorage.removeItem('cash-settings');modal.close()}
- $('apply').onclick=()=>{for(let k in defaults)cfg[k]=$(k).value.trim();token=$('token').value.trim();localStorage.setItem('cash-settings',JSON.stringify(cfg));modal.close();msg('Settings saved.')}
+ $('forget').onclick=()=>{cfg={...defaults};token='';localStorage.removeItem('cash-settings');cloudBanner();modal.close();msg('Settings cleared on this browser.')}
+ $('apply').onclick=()=>{statusEl.textContent='';try{namesFromForm()}catch(e){return warn(e.message)}for(let k in defaults)cfg[k]=$(k).value.trim();token=$('token').value.trim();localStorage.setItem('cash-settings',JSON.stringify(cfg));cloudBanner();modal.close();msg('Saved on this browser without testing.')}
 }
-$('setup').onclick=settings
+$('setup').onclick=()=>settings()
 const sku=v=>'CC'+v.id.replaceAll('-','').slice(0,24)
 const live=v=>Object.keys(v.posts||{}).filter(n=>v.posts[n])
 const state=v=>v.sold?'Sold':live(v).length?'Listed':v.remote?'Legacy':'Draft'
@@ -195,6 +277,7 @@ function closet(){
  $('posh').onclick=()=>posh(rows)
  $('cloudAll').onclick=()=>{let pending=rows.filter(v=>v.photo&&!v.url&&!v.sold)
   if(!pending.length)return warn('No new photos to host.')
+  if(!cloudReady())return settings()
   if(!confirm('Upload '+pending.length+' photos to public Cloudinary URLs?'))return
   run(async()=>{let n=0;try{for(let v of pending){warn('Uploading '+(n+1)+' of '+pending.length);await host(v);n++}}finally{await refresh();draw()}warn(n+' photos hosted.')})
  }
@@ -203,10 +286,7 @@ $('closet').onclick=()=>{filter='All';closet()}
 async function host(v){
  if(v.url)return
  if(!cfg.cloud||!cfg.preset)throw Error('Add Cloudinary details in Settings first.')
- let fd=new FormData();fd.append('file',v.photo);fd.append('upload_preset',cfg.preset)
- let r=await fetch('https://api.cloudinary.com/v1_1/'+encodeURIComponent(cfg.cloud)+'/image/upload',{method:'POST',body:fd}),result=await r.json()
- if(!r.ok||!result.secure_url)throw Error(result.error?.message||'Photo upload failed.')
- v.url=result.secure_url
+ v.url=await sendPhoto(v.photo,cfg)
  await storage('put',v)
  if(v.id===id&&photo===v.photo)url=v.url
 }
