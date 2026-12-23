@@ -29,3 +29,13 @@ Use a trusted server. The [eBay Inventory API](https://developer.ebay.com/api-do
 Start in Sandbox with a test seller. Open a completed draft with eBay selected, then **Review listing → Direct eBay**. Choose the leaf category ID and apparel condition, and adapt the JSON specifics to the category. Use policies that do not require package dimensions or weight. A sandbox test still uploads a real photo to Cloudinary. Live mode can create a real, single-unit, fixed-price Good 'Til Cancelled listing. Check the seller dashboard after any timeout. An existing published SKU is left unchanged. Local edits are not synchronized. Use **Manage → End on eBay** for a live offer created by this app.
 
 Run `node test.mjs` for CSV, tracking and simulated API checks. No seller logins, live submissions, real template acceptance or third-party uploads are covered by those checks.
+
+## Shop & Studio demo
+
+Open [the storefront](https://bartelbyscribbler.github.io/cash-closet/studio/) or choose Creator studio on the listing page. For local use run the Node server above. The standalone listing file still handles manual listings, but the Studio links need the studio folder.
+
+1. Save an unsold item with a title, photo and positive price in Cash Closet. Choose Creator studio → Inventory → From this device in the same browser. Select pieces and import. This makes smaller, private browser copies without sending your images anywhere. Each SKU imports once. Later edits, deletions and sales don't sync. For a different browser use Import CSV with Cloudinary URLs.
+2. Choose Style, pick up to three items, draft and approve a look. Open Outbox for the simulated social queue. Shop the look, try checkout, and review Orders. Run `node studio/check.cjs` for offline checks.
+3. Mara Vale is fictional. Images and inventory are samples. Templates work offline. The optional concept JSON exchange needs a separate MachInfluencer installation. No personal model, payments, affiliate tracking, supplier orders or automatic posting in Studio. The original listing tools are separate and can still perform real actions.
+
+The demo uses browser storage, with no authentication or shared catalog. Use sample data. Reset demo clears this browser’s Studio data only. Clearing site data can also erase your saved Cash Closet listings.
