@@ -22,9 +22,9 @@
 <label>Department<select id=dept><option>Women</option><option>Men</option><option>Kids</option><option>Unisex</option></select></label>
 <label>Category<input id=category list=types placeholder="Select or type" required><datalist id=types></datalist></label>
 <label>Color<input id=color placeholder="Check photo color"></label><label>Original price ($)<input type=number step=".01" min=0 id=original placeholder="Optional"></label><label class=wide>Description <span class=muted>· optional</span><textarea id=desc placeholder="Add measurements, fabric or any flaws…"></textarea></label></div></section></div>
-<section><div class=row><h2>Marketplaces</h2><span class="count hint" id=selected></span></div><p class=hint>Choose where to sell. Post manually on each site or use the optional eBay integration.</p><div class=markets id=markets></div></section>
+<section><div class=row><h2>Marketplaces</h2><span class="count hint" id=selected></span></div><p class=hint>Track your listings here. Finish posting on each marketplace.</p><div class=markets id=markets></div></section>
 <div role=status id=note></div><div class=end><button type=button id=save>Save draft</button><button class=primary>Review listing</button></div></form>
-<p class=hint>Drafts stay in this browser. <a href="/cash-closet.html" download="Cash-Closet.html" id=download>Download HTML</a></p></main>
+<p class=hint>Drafts stay in this browser. <a href="./index.html" download="Cash-Closet.html" id=download>Download HTML</a></p></main>
 <dialog id=modal><div class=row><h2 id=heading></h2><button class=flat id=close aria-label=Close>✕</button></div><div id=body></div><p role=status id=status></p></dialog>
 <script>
 const $=id=>document.getElementById(id), ids='title brand size condition price dept category color original desc'.split(' '), names={poshmark:'Poshmark',ebay:'eBay',mercari:'Mercari',depop:'Depop',vinted:'Vinted',grailed:'Grailed',facebook:'Facebook',offerup:'OfferUp'},colors=['#82254a','#1363bf','#5646ee','#e83021','#087d84','#171717','#1877eb','#008679']
@@ -44,31 +44,23 @@ function warn(t){if(modal.open)statusEl.textContent=t;else msg(t)}
 async function run(fn){if(busy)return;busy=true;document.querySelectorAll('button,input,select,textarea').forEach(x=>x.disabled=true)
 try{await fn()}catch(e){warn(e.message)}finally{busy=false;document.querySelectorAll('button,input,select,textarea').forEach(x=>x.disabled=false)}}
 function showPhoto(){$('qty').textContent=photo?'1 / 1':'0 / 1';$('zone').innerHTML=photo?'<img alt="Your item"><span class=button>Replace photo</span>':empty;if(photo)$('zone').firstChild.src=photo}
-const db=new Promise((resolve,reject)=>{const req=indexedDB.open('rewear',1);req.onupgradeneeded=()=>req.result.createObjectStore('items',{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(Error('Browser storage unavailable.'))})
+const db=new Promise((resolve,reject)=>{const req=indexedDB.open('cash-closet-pages',1);req.onupgradeneeded=()=>req.result.createObjectStore('items',{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(Error('Browser storage unavailable.'))})
 async function storage(action='getAll',obj){let d=await db;return new Promise((resolve,reject)=>{let tx=d.transaction('items','readwrite'),s=tx.objectStore('items'),q=obj?s[action](obj):s.getAll();tx.oncomplete=()=>resolve(q.result);tx.onabort=()=>reject(Error('Cannot save. Check browser storage space.'))})}
 async function refresh(){records=(await storage()).sort((a,b)=>b.date-a.date);$('count').textContent=records.length}
 refresh().catch(e=>msg(e.message))
 const links={poshmark:'poshmark.com/create-listing',ebay:'www.ebay.com/sl/sell',mercari:'www.mercari.com/sell/',depop:'www.depop.com/products/create/',vinted:'www.vinted.com/items/new',grailed:'www.grailed.com/sell',facebook:'www.facebook.com/marketplace/create/item',offerup:'offerup.com'}
-const defaults={cloud:'',preset:'',mode:'sandbox',location:'',shipping:'',payment:'',returns:''}
-let cfg={...defaults},token='',current={},filter='All'
+const defaults={cloud:'',preset:''}
+let cfg={...defaults},current={},filter='All'
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('cash-settings')||'{}'))}catch{}
 const field=(k,label,placeholder='')=>'<label>'+label+'<input id="'+k+'" placeholder="'+placeholder+'"></label>'
 function settings(){
  pop('Settings',`<p>Drafts, batch imports and manual posting work without accounts. Photos stay on this device until you share or upload them.</p>
- <h2>Cloudinary</h2><p>Optional public photo hosting for bulk spreadsheets and direct eBay posts. Use a restricted unsigned JPG preset.</p>
+ <h2>Cloudinary</h2><p>Optional public photo hosting for bulk spreadsheets. Use a restricted unsigned JPG preset.</p>
  ${field('cloud','Cloud name')}${field('preset','Unsigned preset')}
- <details><summary>Direct eBay listing · United States</summary>
- <p>Requires a seller location, business policies and an <a href="https://developer.ebay.com/my/auth" target="_blank" rel=noopener>eBay user access token</a> with sell.inventory permission. Use a test seller for Sandbox. The token clears on reload.</p>
- <label>Environment<select id=mode><option value=sandbox>Sandbox • test only</option><option value=live>Live seller • real listings</option></select></label>
- <label>User access token<input id=token type=password autocomplete=off></label>
- ${field('location','Inventory location key')}${field('shipping','Fulfillment policy ID')}${field('payment','Payment policy ID')}${field('returns','Return policy ID')}</details>
- <small>Non-secret settings are saved in this browser. Switching environments clears your token and policies.</small>
  <div class=end><button id=forget>Clear settings</button><button id=apply class=primary>Save settings</button></div>`)
  for(let k in defaults)$(k).value=cfg[k]
- $('token').value=token
- $('mode').onchange=()=>{for(let k of ['token','location','shipping','payment','returns'])$(k).value=''}
- $('forget').onclick=()=>{cfg={...defaults};token='';localStorage.removeItem('cash-settings');modal.close()}
- $('apply').onclick=()=>{for(let k in defaults)cfg[k]=$(k).value.trim();token=$('token').value.trim();localStorage.setItem('cash-settings',JSON.stringify(cfg));modal.close();msg('Settings saved.')}
+ $('forget').onclick=()=>{cfg={...defaults};localStorage.removeItem('cash-settings');modal.close()}
+ $('apply').onclick=()=>{for(let k in defaults)cfg[k]=$(k).value.trim();localStorage.setItem('cash-settings',JSON.stringify(cfg));modal.close();msg('Settings saved.')}
 }
 $('setup').onclick=settings
 const sku=v=>'CC'+v.id.replaceAll('-','').slice(0,24)
@@ -281,40 +273,10 @@ function manage(v){
   let div=document.createElement('div');div.className='line row';$('remove').append(div)
   let a=document.createElement('a');a.href='https://'+links[n].split('/')[0];a.textContent=names[n];a.target='_blank';a.rel='noopener';div.append(a)
   button(div,'Mark removed',()=>{delete v.posts[n];run(persist)})
-  if(n==='ebay'&&v.ebayId)button(div,'End on eBay',()=>{if(cfg.mode!=='live')return warn('Choose Live in Settings first.');if(confirm('End eBay listing '+v.ebayId+'?'))run(async()=>{await ebay(v,'end');delete v.posts.ebay;delete v.ebayId;await persist()})})
  }
 }
 async function copy(value){
  try{await navigator.clipboard.writeText(value);warn('Copied. Paste it into the marketplace form.')}catch{prompt('Copy this text',value)}
-}
-async function ebay(v,action,extra={}){
- if(!token||local)throw Error('Use the hosted app or local server and add your eBay user token in Settings.')
- let r=await fetch('/api/ebay',{method:'POST',headers:{'Content-Type':'application/json','X-Ebay-User':token},body:JSON.stringify({mode:cfg.mode,sku:sku(v),listingId:v.ebayId,action,...extra})})
- let out=await r.json();if(!r.ok)throw Error(out.error||'eBay request failed. Check your account before retrying.')
- return out
-}
-function ebayPanel(v){
- let sandbox=cfg.mode==='sandbox'
- pop('eBay US · '+(sandbox?'Sandbox':'Live seller'),`<p>One item · fixed price $${Number(v.price).toFixed(2)} · Good ’Til Cancelled. eBay fees may apply. Your saved shipping, payment and return policies apply.</p>
- ${field('leaf','eBay leaf category ID')}
- <label>eBay condition<select id=wear><option value="">Select condition</option><option value=NEW>New with tags</option><option value=NEW_OTHER>New without tags</option><option value=PRE_OWNED_EXCELLENT>Pre-owned excellent</option><option value=USED_EXCELLENT>Pre-owned good</option><option value=PRE_OWNED_FAIR>Pre-owned fair</option></select></label>
- <label>Item specifics • edit JSON for the category<textarea style="height:165px" id=aspects></textarea></label>
- <p>Publishing uploads a public Cloudinary photo even in the sandbox. Verify all fields and use the matching eBay condition for this category.</p>
- <div class=tools><button id=back>Back</button><button id=check>Check eBay</button><button id=publish class=primary>${sandbox?'Test in sandbox':'Publish on eBay'}</button></div>`)
- $('aspects').value=JSON.stringify({Brand:v.brand,Size:v.size,Department:v.dept,Color:v.color,Type:v.category},null,2)
- $('back').onclick=()=>review(v)
- $('check').onclick=()=>run(async()=>{let o=await ebay(v,'check');warn([o.status,o.listingId].filter(Boolean).join(' · '))})
- $('publish').onclick=()=>run(async()=>{
-  if(!token||local||!cfg.location||![cfg.shipping,cfg.payment,cfg.returns,$('leaf').value].every(x=>/^\d+$/.test(x))||!$('wear').value)throw Error('Configure your eBay token, seller location and policy IDs in Settings. Check category and condition.')
-  let aspects=JSON.parse($('aspects').value)
-  if(!aspects||Array.isArray(aspects)||typeof aspects!=='object'||Object.values(aspects).some(x=>!String(x).trim()))throw Error('Complete or remove blank specifics.')
-  if(!sandbox&&!confirm('Publish a real listing for $'+v.price+' on eBay US?'))return
-  warn('Checking photo and submitting offer…');await host(v)
-  let out=await ebay(v,'publish',{...cfg,url:v.url,price:v.price,title:v.title,description:description(v),categoryId:$('leaf').value,condition:$('wear').value,aspects,wear:$('wear').value.match(/^(USED|PRE_)/)?v.condition:''})
-  if(!out.listingId)throw Error('Check eBay. No listing ID returned.')
-  if(!sandbox){v.posts={...v.posts,ebay:true};v.ebayId=String(out.listingId);await save(v)}
-  $('publish').hidden=true;$('publish').style.display='none';warn((sandbox?'Sandbox only':out.existing?'Already published':'Published')+' · '+out.listingId)
- })
 }
 function review(v){
  pop('Review listing','<article></article><div class=tools id=tools></div><div id=channels></div><div class=end><button id=next class=primary>Next draft</button></div>')
@@ -327,7 +289,6 @@ function review(v){
  for(let n of v.targets){
   let row=document.createElement('div');row.className='line row';$('channels').append(row)
   let link=document.createElement('a');link.href='https://'+links[n];link.target='_blank';link.rel='noopener';link.textContent='Open '+names[n];row.append(link)
-  if(n==='ebay'&&!v.posts?.ebay)button(row,'Direct eBay',()=>ebayPanel(v))
   button(row,v.posts?.[n]?'✓ Listed · undo':'Mark listed',()=>run(async()=>{v.posts={...v.posts,[n]:!v.posts?.[n]};await save(v);review(v)}))
  }
  $('next').onclick=()=>{let next=records.slice().reverse().find(x=>x.id!==v.id&&state(x)==='Draft');if(next)loadItem(next);else warn('No other drafts saved.')}
