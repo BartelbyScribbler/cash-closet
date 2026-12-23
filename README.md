@@ -14,7 +14,11 @@ Keep original photos. Drafts and listing status live in IndexedDB on this browse
 
 ## Optional photo hosting and Poshmark bulk drafts
 
-Enter a Cloudinary cloud name and [restricted unsigned upload preset](https://cloudinary.com/documentation/upload_presets) under Settings. Limit the preset to JPG uploads, set file size limits and use a dedicated folder. Never enter an API secret. Host photos uploads matching unsold items without hosted URLs. The resulting images are public. Manage or delete them in Cloudinary separately.
+1. Tap **Set up Cloudinary** on the home page. [Create a free account](https://cloudinary.com/users/register_free) or [sign in](https://console.cloudinary.com/).
+2. On the dashboard, copy **Cloud name** under **Product Environment**. Return to Cash Closet and paste it into **Cloud name**. On a phone, press and hold inside the box and tap **Paste**.
+3. In Cloudinary Settings, open **Upload Presets** and tap **Add Upload Preset**. Set signing mode to **Unsigned**, restrict allowed formats to JPG and JPEG, and save. Copy the preset name into the second box in Cash Closet. Never paste a password, API secret, key or connection URL. Anyone with both names can use an unsigned preset, so use a [dedicated restricted preset](https://cloudinary.com/documentation/upload_presets).
+4. Tap **Test connection & save**. It sends a generated JPEG to Cloudinary and saves the two names in this browser on success. Delete the test image from the Media Library when finished.
+5. In **Closet**, filter items, tap **Host photos** and confirm. This creates public photo URLs for matching unsold items without hosted photos. Manage hosted images separately in Cloudinary.
 
 [Poshmark Bulk Upload](https://support.poshmark.com/s/article/Bulk-Upload?language=en_US) is restricted to Posh Ambassadors and Brand Partners. Download the blank online cloud template and save the relevant sheet as CSV. In Closet choose **Poshmark bulk** and select that CSV. This maps recognized headers and sets availability to Draft. Check the resulting file against the original template, fill remaining required cells, check image extensions and submit it yourself. You can attach missing photos later. Unrecognized columns remain empty. Spreadsheet formatting and dropdowns do not survive CSV conversion.
 
