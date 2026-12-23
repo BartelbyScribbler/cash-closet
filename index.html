@@ -1,0 +1,124 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Cash Closet • Closet Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8fc;color:#232033;font:16px/1.45 system-ui,sans-serif}header{background:white;border-bottom:1px solid #e7e5ed}nav,main{width:min(1090px,92%);margin:auto}nav,.row,.end,.logo,.market{display:flex;align-items:center;gap:12px}nav{height:78px}.logo{font-size:27px;font-weight:800;letter-spacing:-1.5px;gap:6px;margin-right:auto}.logo svg{width:39px}button,input,textarea,select,.button{font:inherit;color:inherit;border-radius:11px;border:1px solid #dcdbe5;background:white;padding:11px 14px;min-width:0}button,.button{cursor:pointer;font-size:14px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover,.button:hover{background:#efecff}button:disabled{opacity:.6;cursor:wait}button svg,nav svg{width:20px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.logo svg{height:40px;color:#6744dc}.flat{background:transparent;border:0}.primary{background:#6642d7;color:white;border-color:transparent;padding:13px 22px}.primary:hover{background:#5430bf}.row{justify-content:space-between;flex-wrap:wrap}main{padding:36px 0 65px}h1,h2,p{margin:0}h1{font-size:clamp(32px,4vw,42px);letter-spacing:-1.8px;line-height:1.2}p,small{color:#69667b}p{margin-top:6px}h2{font-size:20px;letter-spacing:-.6px}section,dialog{background:white;padding:25px;border:1px solid #e5e3ed;border-radius:20px;box-shadow:0 3px 8px #30206605}.layout{display:grid;grid-template-columns:4fr 6fr;gap:20px;margin:26px 0 20px}.photo{display:flex;flex-direction:column}.zone{flex:1;min-height:355px;border:2px dashed #c7baf1;background:#f6f3ff;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;margin-top:19px;cursor:pointer;position:relative;overflow:hidden}.zone:hover{background:#eeeaff}.zone>svg{width:220px;max-width:85%}.zone strong{font-size:18px}.zone img{position:absolute;width:100%;height:100%;object-fit:contain}.zone img+.button{position:absolute;bottom:15px}.fields,.markets{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:18px}label{font-size:14px;font-weight:600;min-width:0}input,textarea,select{width:100%;display:block;margin-top:6px;font-weight:400;font-size:16px;padding:10px 12px}input::placeholder,textarea::placeholder{color:#898799}select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23665f77' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 13px center;padding-right:31px}textarea{resize:vertical;height:80px}.wide{grid-column:1/-1}.accent,a{color:#6241c4}.accent{padding:6px;background:#f3efff;border:0}.markets{grid-template-columns:repeat(4,1fr);gap:12px}.market{cursor:pointer;border:1px solid #e1dfe9;padding:14px 12px;border-radius:12px;gap:10px}.market:has(:checked){border-color:#8360ed;background:#f7f5ff}.market b{font:bold 21px Georgia;background:var(--bg);color:white;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;flex-shrink:0}.market input,input[type=checkbox]{width:18px;height:18px;margin:0 0 0 auto;accent-color:#6944d9;flex-shrink:0}.end{justify-content:flex-end;margin-top:20px;flex-wrap:wrap}dialog{width:min(500px,95%);max-height:90dvh;color:inherit}dialog::backdrop{background:#1b133968}dialog label,dialog p,dialog article{display:block;margin:15px 0}article{white-space:pre-wrap;overflow-wrap:anywhere}#note{color:#573aae;margin-top:14px;font-size:14px}#note:empty{display:none}.saved{width:100%;justify-content:start;text-align:left;margin-top:12px;overflow-wrap:anywhere}.saved img{width:48px;height:54px;object-fit:cover;border-radius:6px}.saved span{flex:1}small{font-size:13px;font-weight:400}#status{white-space:pre-wrap;overflow-wrap:anywhere}.count{background:#eee9ff;padding:2px 9px;border-radius:12px;color:#5f41bd}.hint{font-size:14px}.muted{color:#69667b;font-weight:400}button:focus-visible,.zone:focus-visible{outline:3px solid #aa92ff}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.markets{grid-template-columns:1fr 1fr}.zone{min-height:290px}.zone>svg{width:173px}nav{gap:5px;height:66px}section{padding:17px}main{padding-top:23px}.logo{font-size:23px}nav button{padding:9px}.market{padding:10px 7px;gap:6px;font-size:13px}.market b{width:27px;height:28px}.hide{display:none}.layout{margin:18px 0;gap:16px}.fields{gap:12px}.end{gap:7px}.primary{padding:12px 15px}}
+@media(max-width:480px){.logo{font-size:19px;letter-spacing:-1px}.logo svg{width:27px}nav button{padding:7px;font-size:13px;gap:4px}nav button svg{display:none}.market{gap:4px;padding:10px 5px}.market b{width:21px;font-size:16px}.market input{width:15px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.markets{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:355px){.markets{grid-template-columns:1fr}} </style>
+<header><nav><div class=logo><svg viewBox="0 0 40 40"><path stroke-width="3" d="M15 11a5 5 0 1 1 7 4.5q-2 1-2 4L4 29q-3 4 2 4h28q5 0 2-4L24 22"/><path d="M32 4v10m-5-5h10"/></svg>Cash Closet</div><button class=flat id=closet><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 3v18M8 11v2m8-2v2"/></svg>Closet <span class=count id=count>0</span></button><button id=setup><svg viewBox="0 0 24 24"><path d="M9 15l6-6m-4-3 2-2a5 5 0 0 1 7 7l-3 3m-4 4-2 2a5 5 0 0 1-7-7l3-3"/></svg><span id=account>Connect<span class=hide> accounts</span></span></button></nav></header>
+<main><div class=row><div><h1>New listing</h1><p>Add one photo and list across multiple marketplaces.</p></div><button id=fresh>＋ New item</button></div>
+<form id=form><div class=layout><section class=photo><div class=row><h2>Item photo</h2><small id=qty>0 / 1</small></div>
+<input id=file type=file accept="image/*" style="display:none"><div class=zone id=zone role=button tabindex=0>
+<svg viewBox="0 0 240 180" fill="none" aria-hidden=true>
+<defs><filter id=s x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#583691" flood-opacity=".17"/></filter><pattern id=k width="6" height="6" patternUnits="userSpaceOnUse"><path d="M1 1l2 3 2-3" stroke="#e3d3ff" opacity=".48"/></pattern></defs>
+<g filter="url(#s)" transform="rotate(13 150 93)"><rect x="100" y="19" width="106" height="132" rx="8" fill="white"/><rect x="107" y="26" width="92" height="107" rx="4" fill="#ffe4c9"/><path d="M136 40h7q9 21 18 0h7l-2 36 22 42q-35 12-72 0l22-42z" fill="#ed8156"/><path d="M166 76l-4 1 10 45" stroke="#c95338" stroke-width="3"/></g>
+<g filter="url(#s)" transform="rotate(-11 95 94)"><rect x="37" y="20" width="119" height="141" rx="8" fill="white"/><rect x="44" y="27" width="105" height="116" rx="4" fill="#e0dbfb"/><path id=t d="M83 44l-19 9-15 54 13 5 11-32-2 48h51l-2-48 11 32 13-5-15-54-19-9q-13 14-27 0" fill="#9870df" stroke="#714ac4" stroke-width="2"/><use href="#t" fill="url(#k)"/><path d="M82 44q14 22 29 0M72 124h49M51 104l12 4m67 0 12-4" stroke="#7244b7" stroke-width="6"/></g>
+<path d="M28 39Q25 22 12 21q14-1 16-19 2 18 16 19-14 1-16 18M202 177q-2-16-16-17 14-1 16-17 2 16 16 17-14 1-16 17" fill="#7752d9"/><path d="M221 62V44m-9 9h18" stroke="#ef9968" stroke-width="4" stroke-linecap="round"/></svg>
+<strong>Drop your photo here</strong><span class="button primary"><svg width=20 height=20 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></svg>Choose photo</span><small>JPG, PNG or WebP · up to 20 MB</small></div></section>
+<section><div class=row><h2>Item details</h2><button type=button id=ai class=accent>✦ Fill from photo</button></div>
+<div class=fields>
+<label class=wide>Title<input id=title required maxlength=80 placeholder="e.g. Lilac cable-knit sweater"></label>
+<label>Brand<input id=brand placeholder="e.g. Zara" maxlength=70></label><label>Size<input id=size placeholder="e.g. M or 8" required maxlength=25></label>
+<label>Condition<select id=condition required><option value="">Select condition</option><option>New with tags</option><option>New without tags</option><option>Like new</option><option>Good</option><option>Fair</option></select></label>
+<label>Price (USD)<input type=number id=price min=1 step=.01 placeholder="$ 0.00" required></label>
+<label>Department<select id=dept><option>Women</option><option>Men</option><option>Kids</option><option>Unisex</option></select></label>
+<label>Category<input id=category list=types placeholder="Select or type" required><datalist id=types></datalist></label>
+<label class=wide>Description <span class=muted>· optional</span><textarea id=desc placeholder="Add measurements, fabric or any flaws…"></textarea></label></div></section></div>
+<section><div class=row><h2>Marketplaces</h2><span class="count hint" id=selected></span></div><p class=hint>Choose accounts you’ve linked in Crossly and have permission to automate.</p><div class=markets id=markets></div></section>
+<div role=status id=note></div><div class=end><button type=button id=save>Save draft</button><button class=primary>Review listing</button></div></form>
+<p class=hint>Drafts stay in this browser. <a href="/cash-closet.html" download="Cash-Closet.html" id=download>Download HTML</a></p></main>
+<dialog id=modal><div class=row><h2 id=heading></h2><button class=flat id=close aria-label=Close>✕</button></div><div id=body></div><p role=status id=status></p></dialog>
+<script>
+const $=id=>document.getElementById(id), ids='title brand size condition price dept category desc'.split(' '), names={poshmark:'Poshmark',ebay:'eBay',mercari:'Mercari',depop:'Depop',vinted:'Vinted',grailed:'Grailed',facebook:'Facebook',offerup:'OfferUp'},colors=['#82254a','#1363bf','#5646ee','#e83021','#087d84','#171717','#1877eb','#008679']
+const empty=$('zone').innerHTML, modal=$('modal'), body=$('body'), statusEl=$('status'), local=location.protocol==='file:', msg=t=>$('note').textContent=t
+let photo='',key='',cloud='',preset='',id=crypto.randomUUID(),remote='',url='',busy=false,records=[],dirty=false,auto=false
+if(local)$('download').hidden=true
+$('types').innerHTML='Tops Dresses Jeans Sweaters Pants Skirts Jackets Shorts Shoes Bags Accessories Activewear Swimwear'.split(' ').map(x=>'<option>'+x+'</option>').join('')
+$('markets').innerHTML=Object.keys(names).map((n,i)=>'<label class=market><b style="--bg:'+colors[i]+'">'+['P','e','M','d','V','G','f','O'][i]+'</b>'+names[n]+'<input type=checkbox value="'+n+'"></label>').join('')
+const targets=()=>Array.from(document.querySelectorAll('.market input:checked'),x=>x.value)
+function count(){$('selected').textContent=targets().length+' selected'}
+count()
+$('form').oninput=()=>{dirty=true;count()}
+function pop(h,html){$('heading').textContent=h;body.innerHTML=html;statusEl.textContent='';modal.showModal()}
+$('close').onclick=()=>{if(!busy)modal.close()}
+modal.oncancel=e=>{if(busy)e.preventDefault()}
+function warn(t){if(modal.open)statusEl.textContent=t;else msg(t)}
+async function run(fn){if(busy)return;busy=true;document.querySelectorAll('button,input,select,textarea').forEach(x=>x.disabled=true)
+try{await fn()}catch(e){warn(e.message)}finally{busy=false;document.querySelectorAll('button,input,select,textarea').forEach(x=>x.disabled=false)}}
+function connect(){
+pop('Connect accounts',`<p>1. In <a href="https://crossly.net/docs/api-quickstart" target="_blank" rel=noopener>Crossly</a>, link your seller accounts under Settings → Platforms. Some require a desktop extension. Set your shipping and return defaults.</p>
+<p>2. Create a token with listings:read and listings:write. Use a sandbox token to test. Plan limits may apply.</p>
+<label>Crossly token<input type=password autocomplete=off id=token placeholder="crossly_pat_…"></label>
+<label class=row><input style="margin:0" id=autofill type=checkbox>Send new photos to Crossly for AI drafts</label>
+<p>3. For posting, set up a restricted <a target="_blank" rel=noopener href="https://cloudinary.com/documentation/upload_presets">unsigned Cloudinary upload preset</a> for JPG photos.</p>
+<label>Cloud name<input id=cloud></label><label>Unsigned preset<input id=preset></label>
+<small>Settings stay in memory until reload. Never enter marketplace passwords. Only use services you trust. Poshmark prohibits unauthorized automation.</small>
+<div class=end><button id=forget>Disconnect</button><button class=primary id=apply>Use settings</button></div>`)
+$('token').value=key;$('cloud').value=cloud;$('preset').value=preset;$('autofill').checked=auto
+$('forget').onclick=()=>{key=cloud=preset='';auto=false;$('account').textContent='Connect accounts';modal.close();msg('Session credentials cleared.')}
+$('apply').onclick=()=>{let k=$('token').value.trim();if(!/^crossly_pat_[\w-]+$/.test(k))return warn('Enter a Crossly personal access token.')
+key=k;cloud=$('cloud').value.trim();preset=$('preset').value.trim();auto=$('autofill').checked;$('account').textContent=key.includes('_test_')?'Sandbox settings':'Settings';modal.close();msg('Settings loaded for this tab. Credentials will be checked on first use.');if(photo&&auto&&!$('title').value)fill()}
+}
+$('setup').onclick=connect
+async function api(path,data){
+const h={'Content-Type':'application/json','X-Seller-Token':key}
+if(path==='listings')h['Idempotency-Key']=id
+if(local){h.Authorization='Bearer '+key;delete h['X-Seller-Token']}
+let r
+try{r=await fetch((local?'https://crossly.net/api/v1/':'/api/')+path,{method:data?'POST':'GET',headers:h,body:data?JSON.stringify(data):undefined,redirect:'error'})}catch{throw Error('Could not reach Crossly. Check your dashboard before retrying.'+(local?' Use the included server if browser access is blocked.':''))}
+let v=await r.json().catch(()=>({}))
+if(!r.ok)throw Error('Crossly '+r.status+' • '+String(v.error?.message||v.message||v.error||'Check your token, plan and seller settings.').slice(0,300))
+return v.data||v
+}
+function fill(){if(!key)return connect();if(!photo){msg('Choose a photo, then tap Fill from photo.');return $('file').click()}
+if($('title').value&&!confirm('Replace matching fields with AI suggestions?'))return
+run(async()=>{msg('Reading photo with Crossly…');let r=await api('ai/magic-listing',{imagesBase64:[photo.split(',')[1]]}),v=r.listing||r.result||r
+if(!v.title)throw Error('No title returned. Fill the details by hand.')
+for(let [n,x] of Object.entries({title:v.title,desc:v.description,brand:v.brand,size:v.size,price:v.price||v.suggestedPrice,category:v.category?.sub||v.category})){if(x&&typeof x!=='object')$(n).value=String(x).slice(0,$(n).maxLength>0?$(n).maxLength:5000)}
+dirty=true;msg('Check the AI suggestions, especially size, condition, price and any claims about wear.')})}
+$('ai').onclick=fill
+function showPhoto(){$('qty').textContent=photo?'1 / 1':'0 / 1';$('zone').innerHTML=photo?'<img alt="Your item"><span class=button>Replace photo</span>':empty;if(photo)$('zone').firstChild.src=photo}
+async function upload(f){if(!f||busy)return
+let ok=false
+await run(async()=>{if(f.size>20*1024*1024||!/^image\/(jpeg|png|webp)$/.test(f.type))throw Error('Choose a JPG, PNG or WebP under 20 MB.')
+let im=await createImageBitmap(f),c=document.createElement('canvas'),s=Math.min(1,1800/Math.max(im.width,im.height))
+c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);let g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);im.close();photo=c.toDataURL('image/jpeg',.9);url='';dirty=ok=true;showPhoto();msg('Photo ready. Check the details before posting.')})
+if(ok&&auto)fill()}
+$('zone').onclick=()=>{if(!busy)$('file').click()};$('zone').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();$('zone').click()}}
+$('zone').ondragover=e=>e.preventDefault();$('zone').ondrop=e=>{e.preventDefault();upload(e.dataTransfer.files[0])}
+$('file').onchange=e=>{upload(e.target.files[0]);e.target.value=''}
+const db=new Promise((resolve,reject)=>{const req=indexedDB.open('rewear',1);req.onupgradeneeded=()=>req.result.createObjectStore('items',{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(Error('Browser storage unavailable.'))})
+async function storage(action='getAll',obj){let d=await db;return new Promise((resolve,reject)=>{let tx=d.transaction('items','readwrite'),s=tx.objectStore('items'),q=obj?s[action](obj):s.getAll();tx.oncomplete=()=>resolve(q.result);tx.onabort=()=>reject(Error('Cannot save. Check browser storage space.'))})}
+async function refresh(){records=(await storage()).sort((a,b)=>b.date-a.date);$('count').textContent=records.length}
+refresh().catch(e=>msg(e.message))
+function item(){return {id,photo,url,remote,date:Date.now(),targets:targets(),...Object.fromEntries(ids.map(n=>[n,$(n).value.trim()]))}}
+async function save(){await storage('put',item());dirty=false;await refresh();msg(remote?'Submission saved in Closet. Verify each marketplace.':'Draft saved in Closet on this device.')}
+$('save').onclick=()=>run(save)
+function load(v){if(dirty&&!confirm('Discard unsaved changes?'))return
+modal.close();$('form').reset();id=v?.id||crypto.randomUUID();photo=v?.photo||'';url=v?.url||'';remote=v?.remote||''
+if(v)ids.forEach(n=>$(n).value=v[n])
+document.querySelectorAll('.market input').forEach(x=>x.checked=!!v?.targets.includes(x.value));count();showPhoto();dirty=false;msg(remote?'Already submitted. Edits here stay local.':'');scrollTo(0,0)}
+$('fresh').onclick=()=>load()
+$('closet').onclick=()=>{pop('My closet','<p>Saved in this browser only.</p>');if(!records.length)body.append('Save a draft to see it here.')
+records.forEach(v=>{let line=document.createElement('div');line.className='row';let btn=document.createElement('button');btn.className='saved';btn.style.flex=1;if(v.photo){let i=new Image;i.src=v.photo;btn.append(i)}btn.append((v.title||'Untitled')+' · '+(v.remote?'Submitted':'Draft'));btn.onclick=()=>load(v);let del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{if(confirm('Remove local copy only? Live listings stay up.'))run(async()=>{await storage('delete',v.id);await refresh();line.remove()})};line.append(btn,del);body.append(line)})}
+function description(v){return [v.desc,v.brand&&'Brand: '+v.brand,'Size: '+v.size,'Condition: '+v.condition].filter(Boolean).join('\n')}
+async function check(){let r=await api('listings/'+encodeURIComponent(remote)),rows=(r.listing||r).platformListings||[]
+warn(targets().map(n=>{let a=rows.find(x=>x.platform===n);return names[n]+' · '+(a?.status||'Awaiting confirmation')+' '+(a?.errorMessage||'')}).join('\n'))}
+$('form').onsubmit=e=>{e.preventDefault();if(!photo)return msg('Add a photo first.')
+let v=item();if(!v.title||!v.size||!v.category)return msg('Complete the item details.')
+let copy=v.title+'\n$'+v.price+'\n'+description(v)
+pop(remote?'Submission status':'Review listing',`<article></article><p id=dest></p><div class=row><button id=copy>Copy listing</button><a id=jpg download="item.jpg">Save photo</a></div><p class=hint>For manual posting, copy the text and upload the photo on the marketplace.</p><div id=links class=row></div><hr><p id=terms></p><div class=end><button id=go class=primary></button></div>`)
+body.querySelector('article').textContent=copy;$('dest').textContent=targets().map(n=>names[n]).join(', ')||'Choose marketplaces on the form to cross-post.'
+$('jpg').href=photo;$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(copy);warn('Copied')}catch{prompt('Copy this text',copy)}}
+;['poshmark.com/create-listing','www.ebay.com/sl/sell','www.mercari.com/sell/','www.depop.com/products/create/','www.vinted.com/items/new','www.grailed.com/sell','www.facebook.com/marketplace/create/item','offerup.com'].forEach((x,i)=>{let a=document.createElement('a');a.href='https://'+x;a.target='_blank';a.rel='noopener';a.textContent=Object.values(names)[i];$('links').append(a)})
+$('terms').textContent=remote?'Check Crossly for missing or failed posts. Changes made here do not update submitted listings.':'Posting uploads a public photo to Cloudinary and sends your listing to Crossly. Only proceed if authorized on each selected marketplace. Poshmark prohibits unauthorized automation.'
+let ready=key&&(remote||cloud&&preset)
+$('go').textContent=!ready?'Connect accounts':remote?'Check status':key.includes('_test_')?'Submit sandbox test':'Post to '+targets().length+' marketplaces'
+$('go').onclick=()=>{if(!ready)return connect();if(remote)return run(check);if(!targets().length)return warn('Select at least one marketplace first.')
+run(async()=>{await save();if(!url){warn('Uploading photo…');let fd=new FormData();fd.append('file',photo);fd.append('upload_preset',preset)
+let r=await fetch('https://api.cloudinary.com/v1_1/'+encodeURIComponent(cloud)+'/image/upload',{method:'POST',body:fd}),result=await r.json()
+if(!r.ok||!result.secure_url)throw Error(result.error?.message||'Photo upload failed.');url=result.secure_url;await save()}
+warn('Submitting to Crossly…')
+let result=await api('listings',{platforms:v.targets,clientReferenceId:id,createInventoryItem:true,data:{title:v.title,description:description(v),brand:v.brand,size:v.size,condition:v.condition,price:Number(v.price),category:{main:v.dept,sub:v.category},images:[url]}})
+remote=result.listing?.id||result.id;if(!remote)throw Error('No listing ID returned. Check Crossly before retrying.')
+$('go').textContent='Check status';$('terms').textContent='Submitted to Crossly. Check status for marketplace confirmation.';await save();await check()})}}
+window.onbeforeunload=e=>{if(dirty||busy){e.preventDefault();e.returnValue=true}}
+</script></html>
