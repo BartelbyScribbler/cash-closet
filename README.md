@@ -1,19 +1,27 @@
 # Cash Closet
 
-Create a clothing listing from one photo. Review the item and price, choose marketplaces, then submit one cross-post request. The seller makes the final posting decision. No listings are sent just by selecting a photo.
+Prepare and track clothing listings on your device without a cross-listing subscription. One photo represents one item. You can download index.html and open it in a modern browser for the manual workflow. For direct eBay posting use the hosted app or run `node server.mjs` with Node.js 22+ and open http://127.0.0.1:8787 on the same computer. No package installation is required.
 
-## Run
+## Start with a pile of clothes
 
-Download and extract this repository. Open index.html for manual drafting. For the full API workflow use Node.js 22 or later and run `node server.mjs` in this folder. Open http://127.0.0.1:8787 on that computer. No package installation is needed. Static hosting alone does not provide the API routes. Direct file mode depends on Crossly allowing browser requests.
+1. Choose the marketplaces you want. Press **Import photos**, then select one photo per garment. Each becomes its own draft. Supported photos include JPG, PNG and WebP up to 20 MB each.
+2. In **Closet**, filter or search drafts. **Fill blanks** applies shared details to the matching drafts and generates missing titles when the category is known. Review the count before confirming. Existing field values are preserved.
+3. Open a draft. Check the estimated color, title, brand, size, condition, price and department. Add wear, flaws and measurements. **Draft from photo** uses the browser's on-device image model when available. On other devices, enter a category first. The app uses a center-color estimate and typed details.
+4. Choose **Review listing**. Copy the title and description, download or share the photo, open a marketplace, finish its form and publish there. Mark the listing only after confirming it went live. Some destinations require their mobile apps.
+5. After a sale, use **Closet → Manage → Mark sold** and remove outstanding listings. Marking sold only updates local records. There is no automatic sale detection or cross-site delisting.
 
-Choose a JPEG, PNG or WebP (20 MB maximum). The app resizes it to at most 1800 pixels per side and re-encodes it as JPEG. Save draft stores the image and fields in this browser's IndexedDB. Clearing browser data removes local drafts. Review listing also lets you copy text and save the photo for manual posting.
+Keep original photos. Drafts and listing status live in IndexedDB on this browser and origin. Changing devices, using private browsing or clearing browser data can lose access. **Inventory CSV** exports the filtered records and hosted photo links. It does not back up local photo files. There is no monthly app quota. Device storage, marketplace limits, selling fees and any hosting charges still apply.
 
-## Optional AI and cross-posting
+## Optional photo hosting and Poshmark bulk drafts
 
-1. Read the [Crossly quickstart](https://crossly.net/docs/api-quickstart). Link seller accounts in Crossly and configure shipping, returns and marketplace defaults. Some connections use a desktop extension. Check the fees, privacy practices and marketplace rules first. [Poshmark](https://poshmark.com/community_guidelines) prohibits unauthorized automation. Use manual posting wherever authorization is unclear.
-2. In Connect accounts, enter a Crossly personal token with listings:read and listings:write. Start with a sandbox token. Credentials live in tab memory and pass through the server to Crossly. Never put credentials in Git. Use a trusted server only.
-3. Fill from photo sends the picture to [Crossly AI](https://crossly.net/docs/api-ai). Turn on automatic photo drafting in settings to do this on selection. AI usage may cost credits. Verify all details yourself, including size, price, authenticity, measurements and flaws.
-4. For posting, create a [Cloudinary unsigned upload preset](https://cloudinary.com/documentation/upload_presets) limited to JPEGs, file size and a dedicated folder. Enter the cloud name and preset. Even sandbox submissions upload a publicly accessible photo to Cloudinary. Manage or remove it there separately.
-5. Review the listing and submit only to linked, authorized channels. The app requests [Crossly publication](https://crossly.net/docs/api-listings) and lets you check status. Submitted does not mean live. Marketplace requirements can vary. Resolve missing fields, failed jobs, sales and delisting in Crossly or on the marketplace. Check there before retrying a timeout. Local edits and deletes do not change remote items.
+Enter a Cloudinary cloud name and [restricted unsigned upload preset](https://cloudinary.com/documentation/upload_presets) under Settings. Limit the preset to JPG uploads, set file size limits and use a dedicated folder. Never enter an API secret. Host photos uploads matching unsold items without hosted URLs. The resulting images are public. Manage or delete them in Cloudinary separately.
 
-Run `node test.mjs` for simulated API checks. No live seller accounts were used for testing.
+[Poshmark Bulk Upload](https://support.poshmark.com/s/article/Bulk-Upload?language=en_US) is restricted to Posh Ambassadors and Brand Partners. Download the blank online cloud template and save the relevant sheet as CSV. In Closet choose **Poshmark bulk** and select that CSV. This maps recognized headers and sets availability to Draft. Check the resulting file against the original template, fill remaining required cells, check image extensions and submit it yourself. You can attach missing photos later. Unrecognized columns remain empty. Spreadsheet formatting and dropdowns do not survive CSV conversion.
+
+## Optional direct eBay US listing
+
+Use a trusted server. The [eBay Inventory API](https://developer.ebay.com/api-docs/sell/static/inventory/publishing-offers.html) requires an authorized seller, a configured inventory location, compatible fulfillment, payment and return policies and a [user access token](https://developer.ebay.com/my/auth) with sell.inventory scope. The token is kept in tab memory and passed to the server only for eBay requests. Re-enter it after reload or expiration. Settings stores the non-secret IDs locally.
+
+Start in Sandbox with a test seller. Open a completed draft with eBay selected, then **Review listing → Direct eBay**. Choose the leaf category ID and apparel condition, and adapt the JSON specifics to the category. Use policies that do not require package dimensions or weight. A sandbox test still uploads a real photo to Cloudinary. Live mode can create a real, single-unit, fixed-price Good 'Til Cancelled listing. Check the seller dashboard after any timeout. An existing published SKU is left unchanged. Local edits are not synchronized. Use **Manage → End on eBay** for a live offer created by this app.
+
+Run `node test.mjs` for CSV, tracking and simulated API checks. No seller logins, live submissions, real template acceptance or third-party uploads are covered by those checks.
